@@ -1,0 +1,31 @@
+/* ===== SETTINGS YOU CAN CHANGE ===== */
+:root {
+  --font: Arial, Helvetica, sans-serif;  /* font for the whole page */
+  --bg: #ffffff;        /* page background */
+  --text: #1d1d1b;      /* main text colour */
+  --muted: #6b6b66;     /* small grey text */
+  --box: #ffffff;       /* background of the two boxes */
+  --line: #dcdcd4;      /* border colour of boxes and dropdowns */
+  --accent: #1d5fa8;    /* "Show path" button colour */
+  --size: 16px;         /* base text size */
+  --width: 760px;       /* how wide the page is on a computer */
+}
+
+/* ===== LAYOUT (change only if you like) ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--size)/1.5 var(--font); }
+main { max-width: var(--width); margin: 0 auto; padding: 32px 18px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 24px; }          /* page title */
+section { background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 22px; margin-bottom: 24px; }
+h2 { font-size: 1.25rem; margin: 0 0 14px; }          /* "Subdivision distance" / "Antipode subdivision finder" */
+h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }  /* "Start" / "End" */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+select { width: 100%; padding: 9px 10px; margin-bottom: 10px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+select:disabled { opacity: .5; cursor: not-allowed; }
+.result { margin-top: 14px; font-weight: 700; font-size: 1.1rem; }   /* bold distance / antipode line */
+button { margin-top: 10px; padding: 8px 16px; font: inherit; color: #fff; background: var(--accent); border: 0; border-radius: 8px; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+ol, ul.list { margin: 12px 0 0; padding-left: 1.4rem; }
+.note { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+[hidden] { display: none !important; }
