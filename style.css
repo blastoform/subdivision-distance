@@ -1,15 +1,15 @@
 /* ===== SETTINGS YOU CAN CHANGE ===== */
 :root {
   --font: Arial, Helvetica, sans-serif;  /* font for the whole page */
-  --bg: #ffffff;        /* page background */
-  --text: #1d1d1b;      /* main text colour */
+  --bg: #141414;        /* page background */
+  --text: #f5f5f5;      /* main text colour */
   --muted: #6b6b66;     /* small grey text */
-  --box: #ffffff;       /* background of the two boxes */
-  --line: #dcdcd4;      /* border colour of boxes and dropdowns */
-  --accent: #1d5fa8;    /* "Show path" button colour */
+  --box: #141414;       /* background of the two boxes */
+  --line: #3d3d3d;      /* border colour of boxes and dropdowns */
+  --accent: #3d3d3d;    /* "Show path" button colour */
   --size: 16px;         /* base text size */
   --width: 760px;       /* how wide the page is on a computer */
-  --arrow-gap: 14px;    /* distance of the dropdown arrow from the right edge (bigger = further left) */
+  --arrow-gap: 25px;    /* distance of the dropdown arrow from the right edge (bigger = further left) */
 }
 
 /* ===== LAYOUT (change only if you like) ===== */
