@@ -9,7 +9,7 @@
 </head>
 <body>
 <main>
-  <h1>subdivision distance</h1>
+  <h1>subdivision tpg</h1>
 
   <section id="dist">
     <h2>subdivision distance</h2>
@@ -70,10 +70,10 @@ function bfs(src, dst) {               // returns {dist, prev}; stops early if d
 }
 
 function fillCountries(sel) {
-  sel.innerHTML = '<option value="">Choose a country…</option>' + countryOrder.map(c => `<option value="${c}">${esc(DATA.c[c])}</option>`).join("");
+  sel.innerHTML = '<option value="">choose a country…</option>' + countryOrder.map(c => `<option value="${c}">${esc(DATA.c[c])}</option>`).join("");
 }
 function fillSubs(sel, c) {
-  sel.innerHTML = '<option value="">Choose a subdivision…</option>' + byCountry[c].map(i => `<option value="${i}">${esc(DATA.n[i][1])}${DATA.dup[i] ? " [" + esc(DATA.dup[i]) + "]" : ""}</option>`).join("");
+  sel.innerHTML = '<option value="">choose a subdivision…</option>' + byCountry[c].map(i => `<option value="${i}">${esc(DATA.n[i][1])}${DATA.dup[i] ? " [" + esc(DATA.dup[i]) + "]" : ""}</option>`).join("");
   sel.disabled = false;
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
@@ -92,20 +92,20 @@ function link(cSel, sSel, onChange) {
 // ---- distance
 let route = [];
 function updateDist() {
-  $("pathList").hidden = true; $("pathBtn").textContent = "Show path";
+  $("pathList").hidden = true; $("pathBtn").textContent = "show path";
   if ($("s1").value === "" || $("s2").value === "" || $("s1").disabled || $("s2").disabled) { $("distOut").hidden = true; return; }
   const a = +$("s1").value, b = +$("s2").value, {dist, prev} = bfs(a, b);
   $("distOut").hidden = false;
-  if (dist[b] < 0) { $("distText").textContent = "These two subdivisions are not connected."; $("pathBtn").hidden = true; return; }
+  if (dist[b] < 0) { $("distText").textContent = "these two subdivisions are not connected"; $("pathBtn").hidden = true; return; }
   $("pathBtn").hidden = false;
-  $("distText").textContent = "Distance: " + dist[b];
+  $("distText").textContent = "distance " + dist[b];
   route = []; for (let x = b; x !== -1; x = prev[x]) route.push(x); route.reverse();
   $("pathList").innerHTML = route.map(i => `<li>${esc(label(i))}</li>`).join("");
 }
 $("pathBtn").addEventListener("click", () => {
   const show = $("pathList").hidden;
   $("pathList").hidden = !show;
-  $("pathBtn").textContent = show ? "Hide path" : "Show path";
+  $("pathBtn").textContent = show ? "hide path" : "show path";
 });
 link($("c1"), $("s1"), updateDist); link($("c2"), $("s2"), updateDist);
 
@@ -118,7 +118,7 @@ function updateMax() {
   const hits = []; for (let i = 0; i < N; i++) if (dist[i] === m) hits.push(i);
   hits.sort((a, b) => collator.compare(label(a), label(b)));
   $("maxOut").hidden = false;
-  $("maxText").textContent = "Maximum distance: " + m;
+  $("maxText").textContent = "maximum distance " + m;
   $("maxList").innerHTML = hits.map(i => `<li>${esc(label(i))}</li>`).join("");
 }
 link($("c3"), $("s3"), updateMax);
